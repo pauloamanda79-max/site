@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body { font-family: 'Inter', sans-serif; }
+.gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+.pulse-animation { animation: pulse 2s infinite; }
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+.blinking-cursor {
+    animation: blink 1s infinite;
+    color: #10b981;
+}
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+/* Compat: some animations referenced blink-caret; provide alias */
+@keyframes blink-caret {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+.typing-animation {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* Small helpers that were inline in HTML */
+.min-h-\[300px\] { min-height: 300px; }
+
+/* End of styles.css */
+
+/* Interactive button styles */
+.btn-interactive {
+    position: relative;
+    overflow: hidden;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    will-change: transform;
+}
+.btn-interactive:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(2,6,23,0.08);
+}
+.btn-interactive:active {
+    transform: translateY(-1px) scale(0.995);
+}
+.btn-interactive:focus {
+    outline: none;
+}
+.btn-interactive:focus-visible {
+    box-shadow: 0 0 0 4px rgba(99,102,241,0.16);
+}
+
+/* Ripple element */
+.btn-interactive .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 600ms linear;
+    background: rgba(255,255,255,0.45);
+    pointer-events: none;
+}
+@keyframes ripple {
+    to { transform: scale(4); opacity: 0; }
+}
